@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Galaxy Surprise ✨</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #080018;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: -2;
+    background:
+        radial-gradient(circle at 20% 30%, #6322a8, transparent 30%),
+        radial-gradient(circle at 80% 70%, #123e91, transparent 35%),
+        radial-gradient(circle at 50% 50%, #30005c, transparent 45%);
+    animation: galaxy 15s infinite alternate;
+}
+
+@keyframes galaxy {
+    to { transform: rotate(15deg) scale(1.3); }
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    to { opacity: .2; transform: scale(1.8); }
+}
+
+.particle {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    background: #a58cff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #9b5cff;
+    pointer-events: none;
+    animation: fade .8s forwards;
+    z-index: 5;
+}
+
+@keyframes fade {
+    to {
+        opacity: 0;
+        transform: translateY(-25px) scale(0);
+    }
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    margin: 10vh auto;
+    padding: 45px 25px;
+    text-align: center;
+    background: rgba(25, 10, 60, .75);
+    border: 1px solid #8053bd;
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px #5222a5;
+    animation: enter 1.5s ease;
+}
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: #e6d9ff;
+    text-shadow: 0 0 20px #a66aff;
+    animation: rotate 5s infinite alternate;
+}
+
+@keyframes rotate {
+    from { transform: perspective(500px) rotateY(-10deg); }
+    to { transform: perspective(500px) rotateY(10deg); }
+}
+
+p {
+    line-height: 1.8;
+    color: #d9ccff;
+    margin: 22px 0;
+}
+
+button {
+    padding: 15px 28px;
+    border: 2px solid #d0aaff;
+    border-radius: 40px;
+    color: white;
+    background: linear-gradient(90deg, #7026c8, #2256bb);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #9a50ff, 0 0 30px #5934e8;
+    transition: .3s;
+    margin: 10px;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #c28aff;
+}
+
+button:disabled {
+    opacity: .7;
+    cursor: default;
+}
+
+#surprise {
+    display: none;
+    margin-top: 30px;
+}
+
+#countdown {
+    font-size: 5rem;
+    color: #d7b5ff;
+    text-shadow: 0 0 25px #a45cff;
+}
+
+#message {
+    display: none;
+    animation: reveal 2s ease forwards;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(.7) translateY(30px);
+        filter: blur(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+.typing {
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    margin: 20px auto;
+    border-right: 2px solid white;
+    animation: typing 3s steps(36) forwards, blink .7s infinite;
+    max-width: 100%;
+    font-size: clamp(18px, 4vw, 25px);
+}
+
+@keyframes typing {
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.music-control {
+    margin-top: 20px;
+}
+
+.footer {
+    font-size: 13px;
+    color: #a99acb;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="container">
+
+    <h1>Hey You! ✨</h1>
+
+    <p>
+        Sometimes, the universe surprises us by bringing
+        wonderful people into our journey.
+        <br><br>
+        I have something small to tell you...
+    </p>
+
+    <button id="revealButton" onclick="startSurprise()">
+        Click Here & Observe ✨
+    </button>
+
+    <div id="surprise">
+        <div id="countdown">5</div>
+
+        <div id="message">
+
+            <h2 class="typing">
+                Thank You for Coming Into My Life!
+            </h2>
+
+            <p>
+                Some people enter our lives unexpectedly
+                and make ordinary moments more beautiful.
+                <br><br>
+                Thank you for the smiles, conversations,
+                laughter and all those little moments.
+                <br><br>
+                I may not say it every day, but your presence
+                is something I truly appreciate.
+                <br><br>
+                May your life always be filled with happiness,
+                success and countless reasons to smile.
+            </p>
+
+            <h2 style="color:#d6b5ff">
+                Keep Smiling & Stay Happy! ✨
+            </h2>
+
+        </div>
+    </div>
+
+    <div class="music-control">
+        <button id="musicButton" onclick="toggleMusic()">
+            Play Music 🎵
+        </button>
+    </div>
+
+    <p class="footer">
+        A little message from the galaxy 🌌
+    </p>
+
+</div>
+
+<audio id="music" loop preload="auto">
+    <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Stars */
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 120; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    stars.appendChild(star);
+}
+
+/* Mouse particles */
+document.addEventListener("mousemove", function(e) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.style.left = e.clientX + "px";
+    particle.style.top = e.clientY + "px";
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 800);
+});
+
+/* Audio */
+const music = document.getElementById("music");
+const musicButton = document.getElementById("musicButton");
+
+music.volume = 0.6;
+
+async function playMusic() {
+    try {
+        await music.play();
+        musicButton.textContent = "Pause Music ⏸";
+    } catch (error) {
+        musicButton.textContent = "Play Music 🎵";
+        console.error("Audio playback failed:", error);
+    }
+}
+
+function toggleMusic() {
+    if (music.paused) {
+        playMusic();
+    } else {
+        music.pause();
+        musicButton.textContent = "Play Music 🎵";
+    }
+}
+
+/* Surprise countdown */
+let started = false;
+
+function startSurprise() {
+
+    if (started) return;
+    started = true;
+
+    const button = document.getElementById("revealButton");
+    const surprise = document.getElementById("surprise");
+    const countdown = document.getElementById("countdown");
+    const message = document.getElementById("message");
+
+    button.disabled = true;
+    button.textContent = "Your Surprise Is Coming... ✨";
+
+    surprise.style.display = "block";
+
+    // Start music after the visitor's click
+    playMusic();
+
+    let number = 5;
+    countdown.textContent = number;
+
+    const timer = setInterval(() => {
+        number--;
+
+        if (number > 0) {
+            countdown.textContent = number;
+        } else {
+            clearInterval(timer);
+
+            countdown.style.display = "none";
+            message.style.display = "block";
+
+            button.textContent = "Surprise Revealed ✨";
+        }
+
+    }, 1000);
+}
+
+</script>
+
+</body>
+</html>
